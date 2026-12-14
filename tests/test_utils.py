@@ -87,7 +87,7 @@ def test_r_image_configures_install_command_and_secret(
     )
     assert len(commands.secret_mounts) == 1
     assert commands.secret_mounts[0].key == "ak-cran-netrc"
-    assert commands.secret_mounts[0].mount == "/etc/flyte/secrets"
+    assert commands.secret_mounts[0].mount == Path("/etc/flyte/secrets")
 
 
 @pytest.mark.parametrize("levels", [0, 1, 3])
