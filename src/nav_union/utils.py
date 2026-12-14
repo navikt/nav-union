@@ -17,7 +17,7 @@ PYPI_INDEX_SECRET = flyte.Secret(
 def default_image(python_version: str = "3.14", image_name: str=DEFAULT_IMAGE_NAME) -> flyte.Image:
     return (
         flyte.Image.from_base(
-            image_uri=f"{IMAGE_REGISTRY_BASE}/{IMAGE_NAME}:{python_version}-base"
+            image_uri=f"{IMAGE_REGISTRY_BASE}/{DEFAULT_IMAGE_NAME}:{python_version}-base"
         )
         .clone(
             registry=IMAGE_REGISTRY_TARGET,
@@ -40,7 +40,7 @@ def quarto_render_image(
 ) -> flyte.Image:
     return (
         flyte.Image.from_base(
-            image_uri=f"{IMAGE_REGISTRY_BASE}/{IMAGE_NAME}:{python_version}-quarto-base"
+            image_uri=f"{IMAGE_REGISTRY_BASE}/{DEFAULT_IMAGE_NAME}:{python_version}-quarto-base"
         )
         .clone(
             registry=IMAGE_REGISTRY_TARGET,
@@ -76,7 +76,7 @@ def r_image(
 ) -> flyte.Image:
     return (
         flyte.Image.from_base(
-            image_uri=f"{IMAGE_REGISTRY_BASE}/{IMAGE_NAME}:{python_version}-r-base-v2"
+            image_uri=f"{IMAGE_REGISTRY_BASE}/{DEFAULT_IMAGE_NAME}:{python_version}-r-base-v2"
         )
         .clone(
             registry=IMAGE_REGISTRY_TARGET,
