@@ -7,21 +7,21 @@ version = importlib.metadata.version("nav-union")
 
 IMAGE_REGISTRY_BASE = "artifacts.data.nav.no/ghcr/navikt/union-images"
 IMAGE_REGISTRY_TARGET = "artifacts.data.nav.no/nav-union-images"
-IMAGE_NAME = "flyte"
+DEFAULT_IMAGE_NAME = "flyte"
 PYPI_INDEX_SECRET = flyte.Secret(
     key="ak-pypi-index",
     as_env_var="UV_DEFAULT_INDEX",
 )
 
 
-def default_image(python_version: str = "3.14") -> flyte.Image:
+def default_image(python_version: str = "3.14", image_name: str=DEFAULT_IMAGE_NAME) -> flyte.Image:
     return (
         flyte.Image.from_base(
             image_uri=f"{IMAGE_REGISTRY_BASE}/{IMAGE_NAME}:{python_version}-base"
         )
         .clone(
             registry=IMAGE_REGISTRY_TARGET,
-            name=IMAGE_NAME,
+            name=image_name,
             extendable=True,
             python_version=(
                 int(python_version.split(".")[0]),
@@ -36,7 +36,7 @@ def default_image(python_version: str = "3.14") -> flyte.Image:
 
 
 def quarto_render_image(
-    source_folder: str, pyproject_file: str, python_version: str = "3.14"
+    source_folder: str, pyproject_file: str, python_version: str = "3.14", image_name: str=DEFAULT_IMAGE_NAME,
 ) -> flyte.Image:
     return (
         flyte.Image.from_base(
@@ -44,7 +44,7 @@ def quarto_render_image(
         )
         .clone(
             registry=IMAGE_REGISTRY_TARGET,
-            name=IMAGE_NAME,
+            name=image_name,
             extendable=True,
             python_version=(
                 int(python_version.split(".")[0]),
@@ -72,6 +72,7 @@ def r_image(
     source_folder: str,
     requirements_file: str = "packages.R",
     python_version: str = "3.14",
+    image_name: str=DEFAULT_IMAGE_NAME
 ) -> flyte.Image:
     return (
         flyte.Image.from_base(
@@ -79,7 +80,7 @@ def r_image(
         )
         .clone(
             registry=IMAGE_REGISTRY_TARGET,
-            name=IMAGE_NAME,
+            name=image_name,
             extendable=True,
             python_version=(
                 int(python_version.split(".")[0]),
