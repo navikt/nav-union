@@ -26,6 +26,32 @@ def my_task():
 
 ```
 
+### Mer om `flyte_task`
+
+`flyte_task` registrerer funksjonen som en task og sender et varsel til Slack-kanalen `channel_name` hvis tasken feiler. Varselet viser taskens navn og hvilket Union-domene feilen skjedde i (`development`, `staging` eller `production`).
+
+`flyte_task` kan også brukes på asynkrone funksjoner (`async def`).
+
+I tillegg kan man bruke valgfrie parametere for å tilpasse oppførselen:
+
+- `task_name`: Navnet som vises i Slack-varselet. Hvis det ikke er angitt, brukes funksjonsnavnet.
+- Parametere man ellers setter i `@env.task(...)`, for eksempel `retries` og `timeout`, kan settes direkte i `flyte_task`.
+
+Eksempel:
+
+```python
+@flyte_task(
+    task_environment=env,
+    channel_name="kom-i-gang-med-union",
+    task_name="Daglig ETL",
+    retries=2,
+)
+async def main(dato: str):
+    ...
+```
+
+Merk: Hvis `retries` er satt via `flyte_task`, sendes Slack-varsel bare dersom siste forsøk feiler.
+
 ## Tester
 
 Kjør testene lokalt med:
